@@ -24,14 +24,27 @@ Este script automatiza a instalação e configuração de um ambiente de desenvo
 ## 🛠️ Como usar
 
 1. **Clone ou baixe este repositório**
-2. Dê permissão de execução ao script:
+2. Dê permissão de execução ao script principal ou ao launcher:
    ```bash
-   chmod +x install-wsl-tips.sh
+   chmod +x install-wsl-tips.sh bin/devtoolkit
    ```
-3. Execute o script:
+3. Para rodar o instalador monolítico (versão modularizada)
    ```bash
    ./install-wsl-tips.sh
    ```
+4. Para usar o toolkit interativo e/ou selecionar módulos individuais, execute:
+   ```bash
+   ./bin/devtoolkit interactive      # abre menu gráfico/texto
+   # ou
+   ./bin/devtoolkit install all      # instala tudo
+   ./bin/devtoolkit install docker   # instala só o Docker, por exemplo
+   ```
+
+> Se quiser poder chamar `devtoolkit` de qualquer lugar, adicione o diretório `bin` ao seu PATH:
+> ```bash
+> export PATH="$HOME/wsl-devops-bootstrap-ubuntu/bin:$PATH"
+> ```
+
 
 > **Dica:** Execute o script com um usuário que tenha permissões de sudo.
 
@@ -52,9 +65,13 @@ Este script automatiza a instalação e configuração de um ambiente de desenvo
 ## 🧩 Aliases e Funções Úteis
 
 - `produtividade` — Mostra dicas rápidas dos utilitários instalados
-- Atalhos para Terraform: `tfwdev`, `tfwstg`, `tfwuat`, `tfwprd`, `tfpdev`, `tfadev`, etc.
+- Atalhos para Terraform: `tfwdev`, `tfwstg`, `tfwuat`, `tfwprd`, `tfpdev`, `tfadev`, etc.  
+  **Novos**: versões prefixadas com `run` (`runtfwdev`, `runtfwstg`, `runtfwuat`, `runtfwprd`) que executam comandos através da função `run()` para análise de erros.  
 - Atalhos para AWS: `awssso`, `profaws`, `prof`, `awsl`
-- Atalhos para Kubernetes: `kc` (kubectl), `kubens`, `k9s`
+- Atalhos para Kubernetes: `kc` (kubectl), `kubens`, `k9s`  
+  **Novo**: `runkc` roda `kubectl` via `run()` com verificação de falha.
+- Atalhos para Docker: `docker`, `docker compose`  
+  **Novos**: `rundocker`, `rundc` que também utilizam `run()`.
 - Atalhos de navegação: `z` (zoxide), `j` (autojump), `bat`, `eza`
 - Prompt customizado com branch do Git
 
@@ -129,6 +146,12 @@ kubens <nome-do-namespace>
 Exemplo:
 ```bash
 kubens dev
+```
+
+### ferramenta ia on cli
+
+```
+echo 'export OPENAI_API_KEY="SUA_CHAVE"' >> ~/.bashrc
 ```
 
 > **Dica:** Use `kubens` sem argumentos para listar e selecionar interativamente o namespace.
