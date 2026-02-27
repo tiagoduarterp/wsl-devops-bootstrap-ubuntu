@@ -131,6 +131,12 @@ Exemplo:
 kubens dev
 ```
 
+### ferramenta ia on cli
+
+```
+echo 'export OPENAI_API_KEY="SUA_CHAVE"' >> ~/.bashrc
+```
+
 > **Dica:** Use `kubens` sem argumentos para listar e selecionar interativamente o namespace.
 
 ## 📝 Observações
